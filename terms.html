@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en" data-site="questloo" data-page="terms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms & Conditions - QuestLoo</title>
+    <meta name="description" content="Read QuestLoo's Terms and Conditions. Understand the rules and responsibilities when using our platform.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔍</text></svg>">
+
+
+    <style>
+        
+        :root {
+            --primary-color: #6A57F5;
+            --secondary-color: #8C7BFF;
+            --accent-color: #FF7D50;
+            --dark-bg: #0F1524;
+            --card-bg: #1A2239;
+            --text-light: #F0F4FF;
+            --text-muted: #94A3CC;
+            --gradient: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            --gradient-accent: linear-gradient(135deg, var(--accent-color) 0%, #FFA950 100%);
+            --header-height: 80px;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Header Design */
+        .header-questloo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: rgba(15, 21, 36, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(106, 87, 245, 0.2);
+            padding: 0 2rem;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo-questloo {
+            display: flex;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-light);
+            text-decoration: none;
+        }
+        
+        .logo-questloo span {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .logo-icon {
+            background: var(--gradient);
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 1.5rem;
+            transform: rotate(-5deg);
+        }
+        
+        .nav-questloo {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .nav-link-questloo {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link-questloo:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-accent);
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+        
+        .nav-link-questloo:hover {
+            color: var(--accent-color);
+        }
+        
+        .nav-link-questloo:hover:after {
+            width: 100%;
+        }
+        
+        .nav-link-questloo.active {
+            color: var(--accent-color);
+        }
+        
+        .nav-link-questloo.active:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Buttons */
+        .btn-primary-questloo {
+            background: var(--gradient);
+            border: none;
+            border-radius: 12px;
+            padding: 14px 32px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(106, 87, 245, 0.3);
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary-questloo:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(106, 87, 245, 0.4);
+        }
+        
+        .btn-accent-questloo {
+            background: var(--gradient-accent);
+            border: none;
+            border-radius: 12px;
+            padding: 14px 32px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 125, 80, 0.3);
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-accent-questloo:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 125, 80, 0.4);
+        }
+        
+        .btn-outline-light-questloo {
+            border-radius: 12px;
+            padding: 14px 32px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid var(--text-light);
+            color: var(--text-light);
+            background: transparent;
+        }
+        
+        .btn-outline-light-questloo:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        /* Hero Section */
+        .hero-questloo {
+            padding: calc(var(--header-height) + 40px) 0 100px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(15, 21, 36, 0.9) 0%, rgba(26, 34, 57, 0.8) 100%);
+        }
+        
+        .hero-content-questloo h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .text-gradient-questloo {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .text-accent-questloo {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-illustration-questloo {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .floating-element-questloo {
+            animation: floatAnimationQuestloo 6s ease-in-out infinite;
+        }
+        
+        @keyframes floatAnimationQuestloo {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        
+        .floating-element-questloo-2 {
+            animation: floatAnimationQuestloo2 7s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+        
+        @keyframes floatAnimationQuestloo2 {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(-5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        
+        .particles-container-questloo {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .particle-questloo {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--gradient);
+            opacity: 0.3;
+        }
+        
+        /* Content Cards */
+        .content-card-questloo {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            height: 100%;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .content-card-questloo:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+        }
+        
+        .content-card-questloo:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .feature-icon-questloo {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            box-shadow: 0 5px 15px rgba(106, 87, 245, 0.3);
+        }
+        
+        /* Entertainment Cards */
+        .activity-card-questloo {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            position: relative;
+        }
+        
+        .activity-card-questloo:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-accent);
+        }
+        
+        .activity-card-questloo:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .activity-image-questloo {
+            height: 200px;
+            background: linear-gradient(135deg, #6A57F5 0%, #8C7BFF 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .activity-image-questloo:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h20L0 20z' fill='%23ffffff' fill-opacity='0.05'/%3E%3C/svg%3E");
+        }
+        
+        /* Section Titles */
+        .section-title-questloo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .section-title-questloo:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        
+        /* FAQ Section */
+        .faq-section-questloo {
+            background: linear-gradient(to bottom, var(--dark-bg) 0%, #080c14 100%);
+            padding: 5rem 0;
+        }
+        
+        .accordion-item-questloo {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 15px !important;
+            margin-bottom: 1.2rem;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .accordion-button-questloo {
+            background-color: var(--card-bg);
+            color: var(--text-light);
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 1.5rem;
+            border: none;
+            box-shadow: none;
+        }
+        
+        .accordion-button-questloo:not(.collapsed) {
+            background-color: rgba(106, 87, 245, 0.1);
+            color: var(--primary-color);
+        }
+        
+        .accordion-button-questloo:after {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%236A57F5'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+            transform: scale(1.5);
+        }
+        
+        .accordion-button-questloo:not(.collapsed):after {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%236A57F5'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+        }
+        
+        .accordion-body-questloo {
+            padding: 1.5rem;
+            background-color: var(--card-bg);
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+        
+        /* About Us Section */
+        .about-section-questloo {
+            padding: 5rem 0;
+            background: var(--dark-bg);
+        }
+        
+        /* Footer Design */
+        .footer-questloo {
+            background: linear-gradient(135deg, #080c14 0%, #0b101b 100%);
+            padding: 4rem 0 2rem;
+            color: var(--text-light);
+            position: relative;
+            border-top: 1px solid rgba(106, 87, 245, 0.2);
+        }
+        
+        .footer-questloo:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--gradient);
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-logo span {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .footer-tagline {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        .footer-notice {
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 4px solid var(--primary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            text-align: left;
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        .footer-legal {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .footer-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .footer-link:hover {
+            color: var(--accent-color);
+        }
+        
+        .copyright-questloo {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            color: var(--text-muted);
+        }
+        
+        .responsible-entertainment {
+            margin-top: 2rem;
+        }
+        
+        .responsible-entertainment h5 {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+        
+        .responsible-logos {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .responsible-logos img {
+            max-height: 30px;
+            border-radius: 5px;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .hero-content-questloo h1 {
+                font-size: 3rem;
+            }
+            
+            .nav-questloo {
+                display: none;
+                position: absolute;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                background: var(--dark-bg);
+                flex-direction: column;
+                padding: 1rem 0;
+                border-top: 1px solid rgba(106, 87, 245, 0.2);
+            }
+            
+            .nav-questloo.active {
+                display: flex;
+            }
+            
+            .nav-link-questloo {
+                padding: 1rem 2rem;
+                width: 100%;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content-questloo h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title-questloo {
+                font-size: 2.2rem;
+            }
+            
+            .content-card-questloo, .activity-card-questloo {
+                margin-bottom: 1.5rem;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header-questloo">
+        <div class="header-container">
+            <a href="index.html" class="logo-questloo">
+                <div class="logo-icon"><i class="fas fa-search"></i></div>
+                Quest<span>Loo</span>
+            </a>
+            <nav class="nav-questloo">
+                <a href="index.html" class="nav-link-questloo">Home</a>
+                <a href="play.html" class="nav-link-questloo">Adventures</a>
+                <a href="disclaimer.html" class="nav-link-questloo">Disclaimer</a>
+                <a href="terms.html" class="nav-link-questloo active">Terms</a>
+                <a href="privacy.html" class="nav-link-questloo">Privacy</a>
+            </nav>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+
+    <!-- Terms Content -->
+    <section class="about-section-questloo py-5"><br><br>
+        <div class="container">
+            <h2 class="text-center section-title-questloo">Terms & Conditions</h2>
+            <div class="content-card-questloo mt-5">
+                <p>Welcome to QuestLoo. By accessing or using our platform, you agree to comply with the following terms and conditions.</p>
+                <h4>1. Eligibility</h4>
+                <p>You must be 18 years or older to use QuestLoo. By using our services, you confirm that you meet the age requirement.</p>
+                <h4>2. Entertainment Purpose</h4>
+                <p>QuestLoo provides interactive social adventures solely for entertainment. No real money is involved, and no financial gain can be achieved.</p>
+                <h4>3. Account Responsibility</h4>
+                <p>You are responsible for maintaining the confidentiality of your account information and for all activities conducted under your account.</p>
+                <h4>4. User Conduct</h4>
+                <p>Users must engage respectfully. Harassment, cheating, or misuse of the platform is strictly prohibited.</p>
+                <h4>5. Intellectual Property</h4>
+                <p>All content, graphics, and intellectual property on QuestLoo are owned by us. Users may not reproduce or distribute any content without permission.</p>
+                <h4>6. Limitation of Liability</h4>
+                <p>QuestLoo is not responsible for any damages arising from the use of the platform. All services are provided "as is" without warranties.</p>
+                <h4>7. Changes to Terms</h4>
+                <p>We may update these terms periodically. Continued use of QuestLoo constitutes acceptance of the updated terms.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+      <!-- Footer (unchanged) -->
+    <footer class="footer-questloo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    Quest<span>Loo</span>
+                </div>
+                <p class="footer-tagline">
+                    Your gateway to imaginative social adventures. Connect, explore, and enjoy responsibly.
+                </p>
+
+                 <div class="footer-notice">
+                    <p class="mb-0"><strong>Entertainment Notice:</strong> QuestLoo is intended for users 18 years and older. All content is provided for entertainment purposes only with no financial elements involved. No real currency can be spent or won.</p>
+                </div>
+                
+                <div class="responsible-entertainment">
+                    <h5>Responsible Entertainment</h5>
+                    <div class="responsible-logos">
+                         <a href="https://www.gamblingtherapy.org/" target="_blank">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23f8f9fa' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%23121212'>Gambling Therapy</text></svg>" alt="Gambling Therapy">
+                            </a>
+                            <a href="https://www.gambleaware.org/" target="_blank">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23f8f9fa' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%23121212'>GambleAware</text></svg>" alt="GambleAware">
+                            </a>
+                            <a href="https://www.gamstop.co.uk/" target="_blank">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23f8f9fa' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%23121212'>GamStop</text></svg>" alt="GamStop">
+                            </a>
+                    </div>
+                </div><br>
+
+                <div class="footer-links">
+                    <a href="disclaimer.html" class="footer-link">Disclaimer</a>
+                    <a href="terms.html" class="footer-link">Terms & Conditions</a>
+                    <a href="privacy.html" class="footer-link">Privacy Policy</a>
+                    <a href="play.html" class="footer-link">Adventures</a>
+                </div>
+
+                <div class="footer-legal">
+                    <p class="copyright-questloo">&copy; 2025 QuestLoo. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const nav = document.querySelector('.nav-questloo');
+        mobileMenuBtn.addEventListener('click', () => { nav.classList.toggle('active'); });
+    </script>
+</body>
+</html>

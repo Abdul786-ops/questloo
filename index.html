@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en" data-site="questloo" data-page="home">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuestLoo - Interactive Social Adventures</title>
+    <meta name="description" content="QuestLoo offers immersive social entertainment experiences through interactive adventures. Connect with friends and explore engaging activities.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔍</text></svg>">
+    <style>
+        :root {
+            --primary-color: #6A57F5;
+            --secondary-color: #8C7BFF;
+            --accent-color: #FF7D50;
+            --dark-bg: #0F1524;
+            --card-bg: #1A2239;
+            --text-light: #F0F4FF;
+            --text-muted: #94A3CC;
+            --gradient: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            --gradient-accent: linear-gradient(135deg, var(--accent-color) 0%, #FFA950 100%);
+            --header-height: 80px;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Header Design */
+        .header-questloo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: rgba(15, 21, 36, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(106, 87, 245, 0.2);
+            padding: 0 2rem;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo-questloo {
+            display: flex;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-light);
+            text-decoration: none;
+        }
+        
+        .logo-questloo span {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .logo-icon {
+            background: var(--gradient);
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 1.5rem;
+            transform: rotate(-5deg);
+        }
+        
+        .nav-questloo {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .nav-link-questloo {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link-questloo:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-accent);
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+        
+        .nav-link-questloo:hover {
+            color: var(--accent-color);
+        }
+        
+        .nav-link-questloo:hover:after {
+            width: 100%;
+        }
+        
+        .nav-link-questloo.active {
+            color: var(--accent-color);
+        }
+        
+        .nav-link-questloo.active:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Buttons */
+        .btn-primary-questloo {
+            background: var(--gradient);
+            border: none;
+            border-radius: 12px;
+            padding: 14px 32px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(106, 87, 245, 0.3);
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary-questloo:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(106, 87, 245, 0.4);
+        }
+        
+        .btn-accent-questloo {
+            background: var(--gradient-accent);
+            border: none;
+            border-radius: 12px;
+            padding: 14px 32px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 125, 80, 0.3);
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-accent-questloo:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 125, 80, 0.4);
+        }
+        
+        .btn-outline-light-questloo {
+            border-radius: 12px;
+            padding: 14px 32px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid var(--text-light);
+            color: var(--text-light);
+            background: transparent;
+        }
+        
+        .btn-outline-light-questloo:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        /* Hero Section */
+        .hero-questloo {
+            padding: calc(var(--header-height) + 40px) 0 100px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(15, 21, 36, 0.9) 0%, rgba(26, 34, 57, 0.8) 100%);
+        }
+        
+        .hero-content-questloo h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .text-gradient-questloo {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .text-accent-questloo {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-illustration-questloo {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .floating-element-questloo {
+            animation: floatAnimationQuestloo 6s ease-in-out infinite;
+        }
+        
+        @keyframes floatAnimationQuestloo {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        
+        .floating-element-questloo-2 {
+            animation: floatAnimationQuestloo2 7s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+        
+        @keyframes floatAnimationQuestloo2 {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(-5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        
+        .particles-container-questloo {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .particle-questloo {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--gradient);
+            opacity: 0.3;
+        }
+        
+        /* Content Cards */
+        .content-card-questloo {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            height: 100%;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .content-card-questloo:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+        }
+        
+        .content-card-questloo:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .feature-icon-questloo {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            box-shadow: 0 5px 15px rgba(106, 87, 245, 0.3);
+        }
+        
+        /* Entertainment Cards */
+        .activity-card-questloo {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            position: relative;
+        }
+        
+        .activity-card-questloo:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-accent);
+        }
+        
+        .activity-card-questloo:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .activity-image-questloo {
+            height: 200px;
+            background: linear-gradient(135deg, #6A57F5 0%, #8C7BFF 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .activity-image-questloo:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h20L0 20z' fill='%23ffffff' fill-opacity='0.05'/%3E%3C/svg%3E");
+        }
+        
+        /* Section Titles */
+        .section-title-questloo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .section-title-questloo:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        
+        /* FAQ Section */
+        .faq-section-questloo {
+            background: linear-gradient(to bottom, var(--dark-bg) 0%, #080c14 100%);
+            padding: 5rem 0;
+        }
+        
+        .accordion-item-questloo {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 15px !important;
+            margin-bottom: 1.2rem;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .accordion-button-questloo {
+            background-color: var(--card-bg);
+            color: var(--text-light);
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 1.5rem;
+            border: none;
+            box-shadow: none;
+        }
+        
+        .accordion-button-questloo:not(.collapsed) {
+            background-color: rgba(106, 87, 245, 0.1);
+            color: var(--primary-color);
+        }
+        
+        .accordion-button-questloo:after {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%236A57F5'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+            transform: scale(1.5);
+        }
+        
+        .accordion-button-questloo:not(.collapsed):after {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%236A57F5'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+        }
+        
+        .accordion-body-questloo {
+            padding: 1.5rem;
+            background-color: var(--card-bg);
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+        
+        /* About Us Section */
+        .about-section-questloo {
+            padding: 5rem 0;
+            background: var(--dark-bg);
+        }
+        
+        /* Footer Design */
+        .footer-questloo {
+            background: linear-gradient(135deg, #080c14 0%, #0b101b 100%);
+            padding: 4rem 0 2rem;
+            color: var(--text-light);
+            position: relative;
+            border-top: 1px solid rgba(106, 87, 245, 0.2);
+        }
+        
+        .footer-questloo:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--gradient);
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-logo span {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .footer-tagline {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        .footer-notice {
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 4px solid var(--primary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            text-align: left;
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        .footer-legal {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .footer-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .footer-link:hover {
+            color: var(--accent-color);
+        }
+        
+        .copyright-questloo {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            color: var(--text-muted);
+        }
+        
+        .responsible-entertainment {
+            margin-top: 2rem;
+        }
+        
+        .responsible-entertainment h5 {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+        
+        .responsible-logos {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .responsible-logos img {
+            max-height: 30px;
+            border-radius: 5px;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .hero-content-questloo h1 {
+                font-size: 3rem;
+            }
+            
+            .nav-questloo {
+                display: none;
+                position: absolute;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                background: var(--dark-bg);
+                flex-direction: column;
+                padding: 1rem 0;
+                border-top: 1px solid rgba(106, 87, 245, 0.2);
+            }
+            
+            .nav-questloo.active {
+                display: flex;
+            }
+            
+            .nav-link-questloo {
+                padding: 1rem 2rem;
+                width: 100%;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content-questloo h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title-questloo {
+                font-size: 2.2rem;
+            }
+            
+            .content-card-questloo, .activity-card-questloo {
+                margin-bottom: 1.5rem;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Header -->
+    <header class="header-questloo">
+        <div class="header-container">
+            <a href="index.html" class="logo-questloo">
+                <div class="logo-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                Quest<span>Loo</span>
+            </a>
+            
+            <nav class="nav-questloo">
+                <a href="index.html" class="nav-link-questloo active">Home</a>
+                <a href="play.html" class="nav-link-questloo">Adventures</a>
+                <a href="disclaimer.html" class="nav-link-questloo">Disclaimer</a>
+                <a href="terms.html" class="nav-link-questloo">Terms</a>
+                <a href="privacy.html" class="nav-link-questloo">Privacy</a>
+            </nav>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page-content">
+        <!-- Hero Section -->
+        <section class="hero-questloo">
+            <div class="particles-container-questloo" id="particles"></div>
+            <div class="container hero-content-questloo">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h1 class="display-4 fw-bold mb-4">Embark on <span class="text-accent-questloo">Social Adventures</span></h1>
+                    <p class="lead mb-4">Discover QuestLoo, where interactive entertainment meets social connection. Explore imaginative worlds, complete challenges with friends, and create unforgettable memories.</p>
+                    <div class="alert alert-dark mb-4">
+                        <i class="fas fa-info-circle me-2"></i> QuestLoo is designed for entertainment purposes only. No financial transactions occur.
+                    </div>
+                        <a href="play.html" class="btn btn-primary-questloo">Start Exploring</a>
+                    </div>
+                    <div class="col-lg-6 hero-illustration-questloo">
+                        <div class="position-relative">
+                            <div class="floating-element-questloo">
+                                <svg width="100%" height="400" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="grad1-questloo" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#6A57F5" />
+                                            <stop offset="100%" stop-color="#8C7BFF" />
+                                        </linearGradient>
+                                        <linearGradient id="grad2-questloo" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#FF7D50" />
+                                            <stop offset="100%" stop-color="#FFA950" />
+                                        </linearGradient>
+                                    </defs>
+                                    <rect width="600" height="400" fill="transparent" />
+                                    <path d="M300,200 C400,100 500,150 500,250 C500,350 400,300 300,300 C200,300 100,350 100,250 C100,150 200,100 300,200 Z" fill="url(#grad1-questloo)" opacity="0.8" class="floating-element-questloo" />
+                                    <circle cx="200" cy="150" r="70" fill="url(#grad2-questloo)" opacity="0.6" class="floating-element-questloo-2" />
+                                    <circle cx="400" cy="250" r="50" fill="url(#grad1-questloo)" opacity="0.6" class="floating-element-questloo-2" />
+                                    <circle cx="350" cy="120" r="40" fill="url(#grad2-questloo)" opacity="0.4" class="floating-element-questloo" />
+                                    <circle cx="250" cy="280" r="40" fill="url(#grad1-questloo)" opacity="0.4" class="floating-element-questloo" />
+                                    <path d="M300,100 L320,140 L360,140 L330,170 L340,210 L300,190 L260,210 L270,170 L240,140 L280,140 Z" fill="url(#grad2-questloo)" class="floating-element-questloo-2" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section (moved up as per spec) -->
+        <section class="faq-section-questloo">
+            <div class="container">
+                <h2 class="text-center section-title-questloo">Common Questions</h2>
+                <div class="row justify-content-center mt-5">
+                    <div class="col-lg-10">
+                        <div class="accordion" id="faqAccordion">
+                            <div class="accordion-item-questloo">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button-questloo" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                        Is QuestLoo completely free?
+                                    </button>
+                                </h2>
+                                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body-questloo">
+                                        Yes, QuestLoo is entirely free to use. We provide social entertainment experiences without any cost or financial transactions.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item-questloo">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button-questloo collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                        What age is appropriate for QuestLoo?
+                                    </button>
+                                </h2>
+                                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body-questloo">
+                                        QuestLoo is designed for users 18 years and older. We prioritize creating a responsible entertainment environment for adult participants.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item-questloo">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button-questloo collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                        How does QuestLoo protect my privacy?
+                                    </button>
+                                </h2>
+                                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body-questloo">
+                                        We implement industry-standard security measures to safeguard your information. Your data is never shared with third parties without consent.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item-questloo">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button-questloo collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                        Can I play with friends?
+                                    </button>
+                                </h2>
+                                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body-questloo">
+                                        Absolutely! QuestLoo is designed for social interaction. You can connect with friends, form teams, and enjoy adventures together.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section class="about-section-questloo">
+            <div class="container">
+                <h2 class="text-center section-title-questloo">About QuestLoo</h2>
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <div class="content-card-questloo">
+                            <h3 class="mb-3">Our Vision</h3>
+                            <p>QuestLoo was created to revolutionize social entertainment by blending imaginative adventures with meaningful connections. We believe in creating experiences that bring people together in positive ways.</p>
+                            <p>Our platform focuses on creativity, interaction, and community building through carefully designed entertainment experiences that everyone can enjoy.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="content-card-questloo">
+                            <h3 class="mb-3">Our Principles</h3>
+                            <ul class="list-unstyled">
+                                <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i><strong>Creative Expression:</strong> Fostering imagination through unique adventures</li>
+                                <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i><strong>Social Connection:</strong> Building bridges between people through shared experiences</li>
+                                <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i><strong>Continuous Innovation:</strong> Regularly introducing fresh content and features</li>
+                                <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i><strong>Ethical Entertainment:</strong> Maintaining a safe, inclusive environment for all users</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-5">
+            <div class="container py-5">
+                <h2 class="text-center section-title-questloo">Why Choose QuestLoo</h2>
+                <div class="row mt-5">
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center content-card-questloo">
+                            <div class="feature-icon-questloo">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h4>Community Focused</h4>
+                            <p>Connect with like-minded adventurers, form teams, and share your journey through our interactive social features.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center content-card-questloo">
+                            <div class="feature-icon-questloo">
+                                <i class="fas fa-paint-brush"></i>
+                            </div>
+                            <h4>Creative Experiences</h4>
+                            <p>Immerse yourself in beautifully crafted adventures with engaging narratives and visually stunning environments.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center content-card-questloo">
+                            <div class="feature-icon-questloo">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h4>Secure Environment</h4>
+                            <p>Enjoy peace of mind with our robust privacy protections and commitment to maintaining a safe community space.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activities Preview Section -->
+        <section class="py-5 bg-dark">
+            <div class="container py-5">
+                <h2 class="text-center section-title-questloo">Featured Adventures</h2>
+                <div class="alert alert-warning text-center mb-5 mx-auto" style="max-width: 800px;">
+                    <i class="fas fa-exclamation-triangle me-2"></i><strong>Important:</strong> These are social entertainment experiences designed for amusement only. No financial elements are involved.
+                </div>
+                <div class="row mt-5">
+                    <div class="col-md-4 mb-4">
+                        <div class="activity-card-questloo">
+                            <div class="activity-image-questloo">
+                                <h4 class="text-white">Mystic Journey</h4>
+                            </div>
+                            <div class="p-4">
+                                <h4>Mystic Journey</h4>
+                                <p>Explore enchanted realms in this fantasy adventure filled with puzzles and collaborative challenges.</p>
+                                <a href="play.html" class="btn btn-sm btn-accent-questloo">Begin Adventure</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="activity-card-questloo">
+                            <div class="activity-image-questloo">
+                                <h4 class="text-white">Cosmic Explorer</h4>
+                            </div>
+                            <div class="p-4">
+                                <h4>Cosmic Explorer</h4>
+                                <p>Navigate through interstellar space, discovering new worlds and connecting with fellow space travelers.</p>
+                                <a href="play.html" class="btn btn-sm btn-accent-questloo">Begin Adventure</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="activity-card-questloo">
+                            <div class="activity-image-questloo">
+                                <h4 class="text-white">Urban Quest</h4>
+                            </div>
+                            <div class="p-4">
+                                <h4>Urban Quest</h4>
+                                <p>Solve mysteries in a bustling virtual city, working with others to uncover secrets and complete missions.</p>
+                                <a href="play.html" class="btn btn-sm btn-accent-questloo">Begin Adventure</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <a href="play.html" class="btn btn-accent-questloo">Discover More Adventures</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-questloo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    Quest<span>Loo</span>
+                </div>
+                <p class="footer-tagline">
+                    Your gateway to imaginative social adventures. Connect, explore, and enjoy responsibly.
+                </p>
+
+                 <div class="footer-notice">
+                    <p class="mb-0"><strong>Entertainment Notice:</strong> QuestLoo is intended for users 18 years and older. All content is provided for entertainment purposes only with no financial elements involved. No real currency can be spent or won.</p>
+                </div>
+                
+                <div class="responsible-entertainment">
+                    <h5>Responsible Entertainment</h5>
+                    <div class="responsible-logos">
+                         <a href="https://www.gamblingtherapy.org/" target="_blank">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23f8f9fa' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%23121212'>Gambling Therapy</text></svg>" alt="Gambling Therapy">
+                            </a>
+                            <a href="https://www.gambleaware.org/" target="_blank">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23f8f9fa' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%23121212'>GambleAware</text></svg>" alt="GambleAware">
+                            </a>
+                            <a href="https://www.gamstop.co.uk/" target="_blank">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23f8f9fa' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%23121212'>GamStop</text></svg>" alt="GamStop">
+                            </a>
+                    </div>
+                </div><br>
+
+                <div class="footer-links">
+                    <a href="disclaimer.html" class="footer-link">Disclaimer</a>
+                    <a href="terms.html" class="footer-link">Terms & Conditions</a>
+                    <a href="privacy.html" class="footer-link">Privacy Policy</a>
+                    <a href="play.html" class="footer-link">Adventures</a>
+                </div>
+
+                <div class="footer-legal">
+                    <p class="copyright-questloo">&copy; 2025 QuestLoo. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const nav = document.querySelector('.nav-questloo');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+
+        // Particle background (simple floating circles)
+        const particlesContainer = document.getElementById('particles');
+
+        function createParticles() {
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle-questloo');
+                particle.style.width = `${Math.random() * 8 + 4}px`;
+                particle.style.height = particle.style.width;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.background = `rgba(${106 + Math.random()*50},${87 + Math.random()*50},${245 + Math.random()*50},0.3)`;
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        createParticles();
+    </script>
+</body>
+</html>
